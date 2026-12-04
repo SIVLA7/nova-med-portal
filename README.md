@@ -1,6 +1,6 @@
 # NOVA MED — Clinical Telemedicine & AI Screening Portal
 
-**Live Demo:** [https://github.io](https://github.io)  
+**Live Demo:** [(https://sivla7.github.io/nova-med-portal/)]
 **Product & Design Lead:** [Vladislav Sivenkov](https://vladsivenkov.com)
 
 ## Overview
