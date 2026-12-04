@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOVA MED — Клиническая система телемедицины и AI-триажа</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        
+        <div class="brand-logo">
+          <svg width="38" height="38" viewBox="0 0 40 40" fill="none">
+            <rect width="40" height="40" rx="10" fill="url(#novamed_grad_1)"/>
+            <path d="M17 9H23V17H31V23H23V31H17V23H9V17H17V9Z" fill="white" fill-opacity="0.22"/>
+            <path d="M7 20H14L17 13L21 27L24 18H33" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="novamed_grad_1" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#0D9488"/>
+                <stop offset="1" stop-color="#0284C7"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+
+
+        <div>
+          <h1>NOVA <span>MED</span></h1>
+          <p>Клиническая платформа телемедицины и AI-скрининга</p>
+        </div>
+      </div>
+
+      <div class="role-switcher">
+        <button class="role-btn active" data-role="patient">Портал пациента (AI-скрининг)</button>
+        <button class="role-btn" data-role="doctor">Рабочее место врача (B2B)</button>
+      </div>
+
+      <a href="https://vladsivenkov.com" target="_blank" rel="noopener noreferrer" class="author-badge">
+        Продукт и дизайн: Владислав Сивенков ↗
+      </a>
+    </div>
+  </header>
+
+  <main class="workspace" id="app-root"></main>
+
+  <script src="./js/clinicalData.js"></script>
+  <script src="./js/BodyMap.js"></script>
+  <script src="./js/TriagePanel.js"></script>
+  <script src="./js/DoctorWorkspace.js"></script>
+</body>
+</html>
