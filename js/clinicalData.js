@@ -161,7 +161,7 @@ const MED_STATE = {
   pulse: "88",
   bp: "135/85",
   spo2: "98",
-  selectedDay: 4,
+  selectedDay: new Date().getDate(),
   selectedSlot: "16:30",
   bookingConfirmed: false,
   patients: [...INITIAL_PATIENTS],

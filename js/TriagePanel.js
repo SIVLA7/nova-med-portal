@@ -31,7 +31,18 @@ function renderPatientPortal() {
   const triage = calculateTriage();
   const slots = ["10:30", "12:00", "14:15", "16:30", "18:00", "19:30"];
   const anamnesisOptions = ["Без хронических болезней", "Гипертония", "Аллергия на лекарства", "Принимаю препараты"];
-  const days = Array.from({ length: 28 }, (_, i) => i + 1);
+  
+  const now = new Date();
+  const todayDate = now.getDate();
+  const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+  const monthNames = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"];
+  const monthGenitive = ["янв", "фев", "мар", "апр", "мая", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"];
+  const monthFullGenitive = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
+  const currentMonthTitle = `${monthNames[now.getMonth()]} ${now.getFullYear()}`;
+  const shortMonth = monthGenitive[now.getMonth()];
+  const fullMonth = monthFullGenitive[now.getMonth()];
+  const days = Array.from({ length: daysInMonth }, (_, i) => i + 1);
+
 
   return `
     <div class="grid-3-cols">
@@ -118,14 +129,14 @@ function renderPatientPortal() {
 
           <div class="calendar-box">
             <div style="display: flex; justify-content: space-between; align-items: center;">
-              <strong style="font-size: 13px;">Декабрь 2026 • Выбор даты</strong>
-              <span style="font-size: 12px; color: var(--teal); font-weight: 700;">${MED_STATE.selectedDay} дек</span>
+              <strong style="font-size: 13px;">${currentMonthTitle} • Выбор даты</strong>
+              <span style="font-size: 12px; color: var(--teal); font-weight: 700;">${MED_STATE.selectedDay} ${shortMonth}</span>
             </div>
             <div class="cal-grid">
               <div class="cal-head">ПН</div><div class="cal-head">ВТ</div><div class="cal-head">СР</div>
               <div class="cal-head">ЧТ</div><div class="cal-head">ПТ</div><div class="cal-head">СБ</div><div class="cal-head">ВС</div>
               ${days.map(d => {
-                const disabled = d < 4;
+                const disabled = d < todayDate;
                 const active = d === MED_STATE.selectedDay;
                 return `<button class="cal-day mono ${disabled ? 'disabled' : ''} ${active ? 'active' : ''}" data-day="${d}" ${disabled ? 'disabled' : ''}>${d}</button>`;
               }).join('')}
@@ -134,7 +145,7 @@ function renderPatientPortal() {
 
           <div>
             <div style="font-size: 13px; font-weight: 700; color: var(--text-secondary); margin-bottom: 8px;">
-              Свободное время (${MED_STATE.selectedDay} декабря):
+              Свободное время (${MED_STATE.selectedDay} ${fullMonth}):
             </div>
             <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
               ${slots.map(slot => `
@@ -144,6 +155,7 @@ function renderPatientPortal() {
               `).join('')}
             </div>
           </div>
+
 
           <div style="padding: 12px 14px; border-radius: 8px; background: var(--blue-soft); border: 1px solid #BAE6FD; font-size: 12px; color: var(--text-main);">
             <strong style="color: var(--blue); display: block; margin-bottom: 4px;">Подготовка к онлайн-приёму:</strong>
@@ -161,7 +173,7 @@ function renderPatientPortal() {
 
           ${MED_STATE.bookingConfirmed ? `
             <div style="padding: 12px 14px; border-radius: 10px; background: var(--teal-soft); border: 1px solid var(--teal); color: var(--teal-hover); font-size: 13px;">
-              <strong>✓ Запись подтверждена (${MED_STATE.selectedDay} дек, ${MED_STATE.selectedSlot})</strong><br/>
+              <strong>✓ Запись подтверждена (${MED_STATE.selectedDay} ${shortMonth}, ${MED_STATE.selectedSlot})</strong><br/>
               Электронная карта передана врачу в рабочий кабинет.
             </div>
           ` : `
