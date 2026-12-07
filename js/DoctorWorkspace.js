@@ -18,32 +18,31 @@ function renderDoctorWorkspace() {
           <div>
             ${MED_STATE.patients.map(pt => `
               <div class="patient-item ${pt.id === patient.id ? 'active' : ''}" data-patient="${pt.id}">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 6px;">
-                  <strong style="font-size: 13px;">${pt.name}</strong>
-                  <span class="badge ${pt.done ? 'badge-teal' : pt.badgeClass}" style="white-space: nowrap;">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px; gap: 8px; flex-wrap: wrap;">
+                  <strong style="font-size: 14px;">${pt.name}</strong>
+                  <span class="badge ${pt.done ? 'badge-teal' : pt.badgeClass}">
                     ${pt.done ? 'Завершён ✓' : pt.urgency}
                   </span>
                 </div>
-                <div style="font-size: 11px; color: var(--text-secondary); margin-bottom: 6px;">${pt.time} • ${pt.zone}</div>
-                <p style="font-size: 12px; color: var(--text-main); line-height: 1.45;">${pt.complaints}</p>
+                <div style="font-size: 12px; color: var(--text-secondary); margin-bottom: 6px;">${pt.time} • ${pt.zone}</div>
+                <p style="font-size: 13px; color: var(--text-main); line-height: 1.45;">${pt.complaints}</p>
               </div>
             `).join('')}
           </div>
         </div>
 
-        <!-- Мини-сводка смены врача внизу левой колонки -->
         <div style="margin-top: 20px; padding: 14px; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 10px;">
           <div style="font-size: 11px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 8px;">
             Показатели смены • Телемедицина
           </div>
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 12px;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 13px;">
             <div>
-              <span style="color: var(--text-secondary); display: block; font-size: 11px;">Принято сегодня</span>
-              <strong class="mono" style="font-size: 15px; color: var(--teal);">9 / 12</strong>
+              <span style="color: var(--text-secondary); display: block; font-size: 12px;">Принято сегодня</span>
+              <strong class="mono" style="font-size: 16px; color: var(--teal);">9 / 12</strong>
             </div>
             <div>
-              <span style="color: var(--text-secondary); display: block; font-size: 11px;">Ср. время приёма</span>
-              <strong class="mono" style="font-size: 15px;">14 мин</strong>
+              <span style="color: var(--text-secondary); display: block; font-size: 12px;">Ср. время приёма</span>
+              <strong class="mono" style="font-size: 16px;">14 мин</strong>
             </div>
           </div>
         </div>
@@ -51,7 +50,7 @@ function renderDoctorWorkspace() {
 
       <!-- Правая колонка: Карта приёма -->
       <div class="card" style="display: flex; flex-direction: column; gap: 18px;">
-        <div class="card-header" style="margin-bottom: 0;">
+        <div class="card-header" style="margin-bottom: 0; flex-wrap: wrap; gap: 8px;">
           <div>
             <span class="card-title" style="font-size: 18px;">${patient.name}</span>
             <p style="font-size: 12px; color: var(--text-secondary); margin-top: 2px;">ID карты: ${patient.id} • Профиль: ${patient.zone}</p>
@@ -61,8 +60,7 @@ function renderDoctorWorkspace() {
           </span>
         </div>
 
-        <!-- Витальные показатели -->
-        <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px;">
+        <div class="doctor-vitals-grid">
           <div class="vital-box">
             <label>Температура</label>
             <strong class="mono" style="font-size: 15px;">${patient.vitals.temp} °C</strong>
@@ -85,7 +83,6 @@ function renderDoctorWorkspace() {
           </div>
         </div>
 
-        <!-- Сводка AI-скрининга + Документы -->
         <div style="padding: 14px; background: var(--blue-soft); border-radius: 10px; border: 1px solid #BAE6FD;">
           <div style="font-size: 11px; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px;">
             Сводка предварительного AI-скрининга
@@ -100,65 +97,62 @@ function renderDoctorWorkspace() {
           </div>
         ` : ''}
 
-        <!-- AI-подсказка диагноза по МКБ-10 -->
-        <div style="padding: 12px 14px; background: var(--teal-soft); border: 1px solid var(--teal-light); border-radius: 10px;">
+        <div style="padding: 14px; background: var(--teal-soft); border: 1px solid var(--teal-light); border-radius: 10px;">
           <div style="font-size: 11px; font-weight: 700; color: var(--teal-hover); text-transform: uppercase; margin-bottom: 8px;">
             AI-ассистент врача • Предварительный код МКБ-10:
           </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <div style="display: flex; flex-direction: column; gap: 8px;">
             ${icdSuggestions.map(item => {
               const full = `${item.code} — ${item.name}`;
               const selected = MED_STATE.selectedIcd === full;
-              return `<button class="chip ${selected ? 'selected' : ''}" data-icd="${full}" style="font-size: 12px;">${selected ? '✓ ' : ''}<strong class="mono">${item.code}</strong> ${item.name}</button>`;
+              return `<button class="chip ${selected ? 'selected' : ''}" data-icd="${full}"><span class="chip-icon">${selected ? '✓' : '+'}</span><span class="chip-text"><strong class="mono">${item.code}</strong> — ${item.name}</span></button>`;
             }).join('')}
           </div>
         </div>
 
-        <!-- Конструктор анализов -->
         <div>
           <div style="font-size: 13px; font-weight: 700; margin-bottom: 8px;">Назначить диагностику и анализы:</div>
-          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <div class="chips-grid-2">
             ${LAB_TESTS.map(lab => {
               const active = MED_STATE.orderedLabs.includes(lab);
-              return `<button class="chip ${active ? 'selected' : ''}" data-lab="${lab}">${active ? '✓ ' : '+ '}${lab}</button>`;
+              return `<button class="chip ${active ? 'selected' : ''}" data-lab="${lab}"><span class="chip-icon">${active ? '✓' : '+'}</span><span class="chip-text">${lab}</span></button>`;
             }).join('')}
           </div>
         </div>
 
-        <!-- План терапии + Быстрые шаблоны -->
         <div>
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 8px;">
-            <span style="font-size: 13px; font-weight: 700;">План терапии и рекомендации:</span>
-            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-              <button class="chip" data-preset="Контроль АД 2 раза в день + ограничение соли" style="padding: 4px 10px; font-size: 11px;">+ Режим и АД</button>
-              <button class="chip" data-preset="Повторная видеоконсультация через 7 дней по итогам анализов" style="padding: 4px 10px; font-size: 11px;">+ Повторный приём</button>
+          <div>
+            <div style="font-size: 13px; font-weight: 700; margin-bottom: 8px;">План терапии и рекомендации:</div>
+            <div class="preset-chips-grid">
+              <button class="chip" data-preset="Контроль АД 2 раза в день + ограничение соли"><span class="chip-icon">+</span><span class="chip-text">Режим и АД</span></button>
+              <button class="chip" data-preset="Повторная видеоконсультация через 7 дней по итогам анализов"><span class="chip-icon">+</span><span class="chip-text">Повторный приём</span></button>
+            </div>
+            <div>
+              ${MED_STATE.prescriptions.map((rx, idx) => `
+                <div class="rx-row">
+                  <span style="flex: 1; min-width: 0;">${idx + 1}. ${rx}</span>
+                  <button data-del-rx="${idx}" style="border: none; background: transparent; color: var(--red); cursor: pointer; font-weight: 600; padding: 2px 4px; flex-shrink: 0;">✕</button>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="rx-input-row">
+              <input type="text" id="new-rx-input" placeholder="Добавить препарат, дозировку или рекомендацию..." style="flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: 8px; font-family: inherit; font-size: 13px;" />
+              <button class="btn-secondary" id="add-rx-btn">+ Добавить</button>
             </div>
           </div>
-          <div>
-            ${MED_STATE.prescriptions.map((rx, idx) => `
-              <div class="rx-row">
-                <span>${idx + 1}. ${rx}</span>
-                <button data-del-rx="${idx}" style="border: none; background: transparent; color: var(--red); cursor: pointer; font-weight: 700;">✕</button>
-              </div>
-            `).join('')}
-          </div>
-          <div style="display: flex; gap: 8px; margin-top: 10px;">
-            <input type="text" id="new-rx-input" placeholder="Добавить препарат, дозировку или рекомендацию..." style="flex: 1; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: 8px; font-family: inherit; font-size: 13px;" />
-            <button class="btn-secondary" id="add-rx-btn">+ Добавить</button>
-          </div>
-        </div>
 
-        <!-- Кнопки завершения приёма и печати выписки -->
         <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 14px; border-top: 1px solid var(--border); margin-top: auto; flex-wrap: wrap;">
-          <button class="btn-secondary" id="complete-visit-btn">
+          <button class="btn-secondary" id="complete-visit-btn" style="flex: 1; min-width: 220px;">
             ${patient.done ? '✓ Приём закрыт' : 'Завершить приём и закрыть карту'}
           </button>
-          <button class="btn-primary" id="print-summary-btn">Сформировать и распечатать выписку</button>
+          <button class="btn-primary" id="print-summary-btn" style="flex: 1; min-width: 220px;">Сформировать и распечатать выписку</button>
         </div>
       </div>
     </div>
   `;
 }
+
 
 
 function renderApp() {

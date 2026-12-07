@@ -90,6 +90,8 @@ body {
   color: var(--text-secondary);
 }
 
+
+
 /* Переключатель ролей (Пациент / Врач) */
 .role-switcher {
   display: flex;
@@ -354,6 +356,24 @@ body {
   filter: brightness(0.95);
 }
 
+@keyframes pulseZone {
+  0%, 100% {
+    fill-opacity: 0.88;
+    filter: drop-shadow(0 0 4px rgba(13, 148, 136, 0.35));
+  }
+  50% {
+    fill-opacity: 0.62;
+    filter: drop-shadow(0 0 11px rgba(13, 148, 136, 0.65));
+  }
+}
+
+.body-zone.active {
+  animation: pulseZone 2.2s ease-in-out infinite;
+  stroke: #0F766E;
+  stroke-width: 2;
+}
+
+
 /* Витальные показатели */
 .vitals-grid {
   display: grid;
@@ -409,14 +429,17 @@ body {
 .rx-row {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
+  gap: 10px;
   padding: 10px 12px;
   background: var(--bg-subtle);
   border: 1px solid var(--border);
   border-radius: 8px;
   margin-bottom: 8px;
   font-size: 13px;
+  line-height: 1.4;
 }
+
 
 @media (max-width: 1100px) {
   .grid-3-cols,
@@ -424,3 +447,292 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   ЕДИНЫЕ КНОПКИ, ПЕРЕКЛЮЧАТЕЛЬ РОЛЕЙ И МОБИЛЬНЫЙ АДАПТИВ
+   ========================================================= */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.topbar-inner,
+.workspace,
+.grid-3-cols,
+.grid-doctor,
+.card {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Разделитель между кнопками переключателя Портал / Врач */
+.role-switcher {
+  position: relative;
+  gap: 8px;
+}
+
+.role-btn:first-child {
+  position: relative;
+}
+
+.role-btn:first-child::after {
+  content: "";
+  position: absolute;
+  right: -5px;
+  top: 20%;
+  height: 60%;
+  width: 1px;
+  background: var(--border-strong);
+  pointer-events: none;
+}
+
+
+
+
+
+
+/* Сетка кнопок выбора (2 колонки на ПК, одинаковая высота) */
+.chips-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 14px;
+  align-items: stretch;
+}
+
+/* Единый стандарт кнопок: иконка слева, текст выровнен по центру */
+.chip {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--text-main);
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: left;
+  width: 100%;
+}
+
+.chip-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1;
+  transform: translateY(-1px);
+  color: var(--teal);
+}
+
+
+.preset-chips-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+
+.badge {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.btn-attach-split {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 10px 14px;
+  text-align: left;
+  line-height: 1.35;
+}
+
+.btn-attach-split .attach-plus {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--teal);
+  flex-shrink: 0;
+}
+
+.btn-attach-split .attach-label {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+
+.chip-text {
+  flex: 1;
+  text-align: center;
+  padding-right: 8px;
+}
+
+.chip.slot-chip {
+  justify-content: center;
+  text-align: center;
+  padding: 9px 6px;
+  min-height: 40px;
+  font-weight: 700;
+}
+
+.chip.chip-compact {
+  width: auto;
+  min-height: 34px;
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+.chip.chip-compact .chip-text {
+  padding-right: 0;
+}
+
+/* Сетка витальных показателей врача */
+.doctor-vitals-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+/* Нижний ряд в Портале пациента (на ПК 3 колонки) */
+.bottom-widgets-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 22px;
+}
+
+.swipe-hint-mobile {
+  display: none;
+}
+
+.rx-input-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+@media (max-width: 768px) {
+  .topbar-inner {
+    padding: 14px 16px;
+    gap: 10px;
+  }
+
+  .role-switcher {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .role-btn {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    padding: 9px 8px;
+    font-size: 12.5px;
+    line-height: 1.25;
+  }
+
+  .author-badge {
+    width: 100%;
+    text-align: center;
+    font-size: 12.5px;
+  }
+
+  .workspace {
+    padding: 16px 14px 36px;
+  }
+
+  .card {
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .chips-grid-2 {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .chip {
+    padding: 11px 16px;
+    font-size: 13.5px;
+  }
+
+  .doctor-vitals-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .doctor-vitals-grid .vital-box:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .swipe-hint-mobile {
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  /* Изолированный свайп только для нижнего блока из 3 карточек */
+  .bottom-widgets-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 12px;
+    margin-top: 0;
+    padding-bottom: 10px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .bottom-widgets-grid > .card {
+    flex: 0 0 86%;
+    min-width: 86%;
+    max-width: 86%;
+    scroll-snap-align: start;
+  }
+
+
+  .rx-input-row {
+    flex-direction: column;
+  }
+
+  .rx-input-row .btn-secondary {
+    width: 100%;
+  }
+}
+
+

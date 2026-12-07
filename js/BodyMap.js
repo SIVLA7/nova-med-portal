@@ -4,6 +4,7 @@ function renderBodyMapComponent() {
 
   const getFill = (id) => MED_STATE.selectedZoneId === id ? "#0D9488" : "#94A3B8";
   const getOpacity = (id) => MED_STATE.selectedZoneId === id ? "0.88" : "0.35";
+  const getClass = (id) => MED_STATE.selectedZoneId === id ? "body-zone active" : "body-zone";
 
   return `
     <div class="card">
@@ -29,39 +30,39 @@ function renderBodyMapComponent() {
                 fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.6" />
 
           <!-- 1. Голова -->
-          <circle class="body-zone" data-zone="head" cx="130" cy="46" r="24"
+          <circle class="${getClass('head')}" data-zone="head" cx="130" cy="46" r="24"
                   fill="${getFill('head')}" fill-opacity="${getOpacity('head')}" stroke="#0F766E" stroke-width="1.5" />
 
           <!-- 2. Шея / ЛОР -->
-          <rect class="body-zone" data-zone="neck" x="114" y="74" width="32" height="22" rx="8"
+          <rect class="${getClass('neck')}" data-zone="neck" x="114" y="74" width="32" height="22" rx="8"
                 fill="${getFill('neck')}" fill-opacity="${getOpacity('neck')}" stroke="#0F766E" stroke-width="1.5" />
 
           ${!isBack ? `
             <!-- 3. Сердце и грудина (Спереди) -->
-            <rect class="body-zone" data-zone="chest" x="92" y="102" width="76" height="42" rx="10"
+            <rect class="${getClass('chest')}" data-zone="chest" x="92" y="102" width="76" height="42" rx="10"
                   fill="${getFill('chest')}" fill-opacity="${getOpacity('chest')}" stroke="#0F766E" stroke-width="1.5" />
 
             <!-- 4. Лёгкие / Дыхание (Спереди) -->
-            <rect class="body-zone" data-zone="lungs" x="92" y="148" width="76" height="36" rx="10"
+            <rect class="${getClass('lungs')}" data-zone="lungs" x="92" y="148" width="76" height="36" rx="10"
                   fill="${getFill('lungs')}" fill-opacity="${getOpacity('lungs')}" stroke="#0F766E" stroke-width="1.5" />
 
             <!-- 5. Брюшная полость / ЖКТ -->
-            <rect class="body-zone" data-zone="abdomen" x="94" y="188" width="72" height="68" rx="12"
+            <rect class="${getClass('abdomen')}" data-zone="abdomen" x="94" y="188" width="72" height="68" rx="12"
                   fill="${getFill('abdomen')}" fill-opacity="${getOpacity('abdomen')}" stroke="#0F766E" stroke-width="1.5" />
           ` : `
             <!-- 6. Позвоночник и поясница (Со спины) -->
-            <rect class="body-zone" data-zone="spine" x="104" y="102" width="52" height="154" rx="14"
+            <rect class="${getClass('spine')}" data-zone="spine" x="104" y="102" width="52" height="154" rx="14"
                   fill="${getFill('spine')}" fill-opacity="${getOpacity('spine')}" stroke="#0F766E" stroke-width="1.5" />
           `}
 
           <!-- 7. Верхние конечности (Левая и правая руки) -->
-          <rect class="body-zone" data-zone="arms" x="50" y="114" width="24" height="132" rx="10"
+          <rect class="${getClass('arms')}" data-zone="arms" x="50" y="114" width="24" height="132" rx="10"
                 fill="${getFill('arms')}" fill-opacity="${getOpacity('arms')}" stroke="#0F766E" stroke-width="1.5" />
-          <rect class="body-zone" data-zone="arms" x="186" y="114" width="24" height="132" rx="10"
+          <rect class="${getClass('arms')}" data-zone="arms" x="186" y="114" width="24" height="132" rx="10"
                 fill="${getFill('arms')}" fill-opacity="${getOpacity('arms')}" stroke="#0F766E" stroke-width="1.5" />
 
           <!-- 8. Нижние конечности и суставы -->
-          <rect class="body-zone" data-zone="joints" x="86" y="264" width="88" height="155" rx="14"
+          <rect class="${getClass('joints')}" data-zone="joints" x="86" y="264" width="88" height="155" rx="14"
                 fill="${getFill('joints')}" fill-opacity="${getOpacity('joints')}" stroke="#0F766E" stroke-width="1.5" />
         </svg>
       </div>
