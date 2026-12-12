@@ -1,7 +1,9 @@
 # NOVA MED — Clinical Telemedicine & AI Screening Portal
 
-**Live Demo:** [(https://sivla7.github.io/nova-med-portal/)]
-**Product & Design Lead:** [Vladislav Sivenkov](https://vladsivenkov.com)
+* **Live Prototype:** [sivla7.github.io/nova-med-portal](https://sivla7.github.io/nova-med-portal/)
+* **Full Product Case Study:** [vladsivenkov.com/project-novamed.html](https://vladsivenkov.com/project-novamed.html)
+* **Product & Design Lead:** Vladislav Sivenkov
+
 
 ## Overview
 **NOVA MED** is a B2B2C clinical telemedicine prototype connecting a **Patient AI Screening Portal** with a **Doctor Clinical Workspace (MIS)**. The platform streamlines pre-visit symptom collection, automated urgency routing, and electronic prescription generation in a clean, sterile medical interface.
